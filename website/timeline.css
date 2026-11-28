@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Timeline component (pure CSS)
+   Requires the tokens from style.css (--accent, --black, --gray-*)
+   ========================================================================== */
+
+.timeline {
+    --dot: 0.95rem;
+    /* node diameter */
+    --dot-y: 0.8rem;
+    /* vertical centre of the node, from the item top */
+    --date-col: 8rem;
+    /* width of the date column on wide screens */
+    --gap: 3rem;
+    /* space between date column and content */
+
+    position: relative;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline>li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    margin: 0;
+    padding: 0 0 2.5rem 2.25rem;
+}
+
+.timeline>li:last-child {
+    padding-bottom: 0;
+}
+
+/* ---------- The rail ---------- */
+
+.timeline>li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--dot) / 2 - 1px);
+    border-left: 2px solid var(--gray-800);
+}
+
+.timeline>li:first-child::before {
+    top: var(--dot-y);
+}
+
+.timeline>li:last-child::before {
+    bottom: auto;
+    height: var(--dot-y);
+}
+
+/* ---------- The node ---------- */
+
+.timeline>li::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--dot-y) - var(--dot) / 2);
+    left: 0;
+    width: var(--dot);
+    height: var(--dot);
+    box-sizing: border-box;
+    background: var(--black);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* ---------- Date ---------- */
+
+.timeline time {
+    margin-bottom: 0.6rem;
+    color: var(--gray-500);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Card ---------- */
+
+.timeline .tl-card {
+    padding: 1.25rem 1.4rem;
+    background: var(--gray-950);
+    border: 1px solid var(--gray-800);
+    border-radius: var(--radius);
+    transition: border-color 0.5s ease, background-color 0.5s ease;
+}
+
+.timeline .tl-card h3 {
+    margin: 0 0 0.4rem;
+}
+
+.timeline .tl-card p {
+    margin: 0;
+    color: var(--gray-300);
+    font-size: 0.975rem;
+}
+
+.timeline>li:hover .tl-card,
+.timeline>li:focus-within .tl-card {
+    background: var(--gray-900);
+    border-color: var(--accent);
+}
+
+.timeline>li:hover::after,
+.timeline>li:focus-within::after {
+    background: var(--accent);
+}
+
+/* ---------- States ---------- */
+
+/* Done: filled node */
+.timeline>li.is-done::after {
+    background: var(--accent);
+}
+
+/* Current: filled node with a soft halo, accent date */
+.timeline>li.is-current::after {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.timeline>li.is-current time {
+    color: var(--accent);
+}
+
+/* Upcoming: hollow grey node and dashed rail */
+.timeline>li.is-upcoming::after {
+    border-color: var(--gray-700);
+}
+
+.timeline>li.is-upcoming::before {
+    border-left-style: dashed;
+    border-left-color: var(--gray-700);
+}
+
+.timeline>li.is-upcoming:hover::after,
+.timeline>li.is-upcoming:focus-within::after {
+    background: var(--black);
+    border-color: var(--accent);
+}
+
+/* ---------- Wide screens: dates in their own column ---------- */
+
+@media (min-width: 48rem) {
+    .timeline {
+        --dot-y: 1.9rem;
+    }
+
+    .timeline>li {
+        grid-template-columns: var(--date-col) 1fr;
+        column-gap: var(--gap);
+        padding-left: 0;
+    }
+
+    .timeline time {
+        margin: 0;
+        padding-top: calc(var(--dot-y) - 0.75rem);
+        text-align: right;
+    }
+
+    .timeline>li::before {
+        left: calc(var(--date-col) + var(--gap) / 2 - 1px);
+    }
+
+    .timeline>li::after {
+        left: calc(var(--date-col) + var(--gap) / 2 - var(--dot) / 2);
+    }
+}
