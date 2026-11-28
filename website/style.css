@@ -85,6 +85,10 @@ a {
 
 }
 
+a.card {
+    margin-right: 1rem;
+}
+
 a:hover {
     color: var(--gray-100);
     text-decoration-color: var(--accent);
