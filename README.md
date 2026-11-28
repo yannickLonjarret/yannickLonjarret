@@ -4,7 +4,7 @@
 ## 🌟 About me:
 I build things, break them down, and rebuild them better.
 
-Interested in software architecture, algorithmic performance, and simulation. Currently rebuilding my C++ skills, one project at a time.
+Interested in software architecture, performance, and simulation. Currently rebuilding my C++ skills, one project at a time.
 
 ## 📂 I mostly use: 
 
