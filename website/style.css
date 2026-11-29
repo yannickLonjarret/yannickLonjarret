@@ -164,6 +164,12 @@ details[open]>summary::before {
     border-radius: 2px;
 }
 
+.emoji {
+    height: 1.12em;
+    width: 1.13em;
+    vertical-align: -0.22em;
+}
+
 /* ---------- Navigation ---------- */
 
 nav {
