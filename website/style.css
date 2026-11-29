@@ -275,9 +275,17 @@ p {
         gap: 1rem;
     }
 
-    @media (min-width: 50rem) {
+    @supports (display: grid) {
         #code {
-            grid-template-columns: repeat(1, 1fr);
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+            gap: 1rem;
+        }
+
+        #code.full {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+            gap: 1rem;
         }
     }
 

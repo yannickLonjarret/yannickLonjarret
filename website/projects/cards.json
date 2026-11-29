@@ -1,0 +1,16 @@
+[
+    {
+        "title": "Schotten Totten",
+        "description": "Modern C++ implementation of the Schotten Totten board game featuring object-oriented design, automated testing, CI/CD, and improved software architecture over an university project.",
+        "post": "#",
+        "source": "https://github.com/yannickLonjarret/object-oriented-programming-101",
+        "featured": true
+    },
+    {
+        "title": "DSA 101",
+        "description": "Reimplementation of university data structure assignments using production-inspired engineering practices, including unit testing, documentation, GitHub Actions, and Make.",
+        "post": "#",
+        "source": "https://github.com/yannickLonjarret/data-structures-101",
+        "featured": true
+    }
+]
