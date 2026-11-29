@@ -90,7 +90,12 @@
 }
 
 .timeline .tl-card h3 {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.1rem;
+}
+
+.timeline .tl-card h4 {
+    margin: 0 0 0.6rem;
+    line-height: 1.2;
 }
 
 .timeline .tl-card p {
