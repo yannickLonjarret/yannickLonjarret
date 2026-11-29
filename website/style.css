@@ -302,12 +302,14 @@ p {
     /* muted, adjust to your palette */
 }
 
-#plans>ul>li.sure {
+#plans li.sure {
     list-style-type: "✦ ";
+    margin-left: 1rem;
 }
 
-#plans>ul>li.unsure {
+#plans li.unsure {
     list-style-type: "✧ ";
+    margin-left: 1rem;
 }
 
 /* ---------- Content defaults ---------- */
