@@ -78,6 +78,10 @@ body {
     color: var(--black);
 }
 
+b {
+    color: var(--accent);
+}
+
 a {
     color: var(--accent);
     text-decoration-thickness: 1px;
@@ -287,6 +291,23 @@ p {
 
 #plans {
     color: var(--gray-300);
+}
+
+.legend {
+    display: flex;
+    gap: 1.5rem;
+    /* space between the two items */
+    margin: 0;
+    color: var(--gray-500);
+    /* muted, adjust to your palette */
+}
+
+#plans>ul>li.sure {
+    list-style-type: "✦ ";
+}
+
+#plans>ul>li.unsure {
+    list-style-type: "✧ ";
 }
 
 /* ---------- Content defaults ---------- */
