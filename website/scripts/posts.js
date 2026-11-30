@@ -1,3 +1,13 @@
+const EMOJI = ["./emoji/cat_face_3D.svg",
+    "./emoji/cat_with_tears_of_joy_3D.svg",
+    "./emoji/cat_with_wry_smile_3D.svg",
+    "./emoji/crying_cat_3D.svg",
+    "./emoji/grinning_cat_with_smiling_eyes_3D.svg",
+    "./emoji/kissing_cat_3D.svg",
+    "./emoji/pouting_cat_3D.svg",
+    "./emoji/smiling_cat_with_heart-eyes_3D.svg",
+    "./emoji/weary_cat_3D.svg"];
+
 function el(tag, text, attrs = {}) {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -31,8 +41,15 @@ function renderSection(id, heading, content, { as = "p" } = {}) {
 
 // Hero section: title + optional summary
 function renderHero({ title, summary }) {
+
+    const index = Math.floor(Math.random() * EMOJI.length);
+    const image = document.createElement("img");
+    image.src = EMOJI.at(index);
+    image.classList.add("emoji");
+    const heading = el("h1", title + " ");
+    heading.appendChild(image);
     const hero = el("section", null, { id: "hero" });
-    hero.appendChild(el("h1", title));
+    hero.appendChild(heading);
     if (summary) hero.appendChild(el("p", summary));
     return hero;
 }
