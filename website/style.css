@@ -105,6 +105,7 @@ b {
 }
 
 details {
+    align-self: center;
     --arrow-size: 1.5em;
     --arrow-closed: var(--empty);
     --arrow-open: var(--full);
@@ -136,6 +137,7 @@ details[open]::details-content {
 summary {
     list-style: none;
     cursor: pointer;
+    text-align: center;
 }
 
 summary::-webkit-details-marker {
