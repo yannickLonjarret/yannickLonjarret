@@ -342,27 +342,27 @@ p {
 
 /* Lay the project articles out in a responsive grid */
 @supports (display: grid) {
-    #code {
+    #cards {
         display: grid;
         grid-template-columns: 1fr;
         gap: 1rem;
     }
 
     @supports (display: grid) {
-        #code {
+        #cards {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
             gap: 1rem;
         }
 
-        #code.full {
+        #cards.full {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
             gap: 1rem;
         }
     }
 
-    #code>h2 {
+    #cards>h2 {
         grid-column: 1 / -1;
         margin-bottom: 0.75rem;
     }
@@ -412,6 +412,13 @@ hr {
     margin: 2.5rem 0;
 }
 
+div.right {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+/* 
 code,
 kbd,
 pre {
@@ -447,7 +454,7 @@ blockquote {
     padding-left: 1.25rem;
     border-left: 2px solid var(--gray-700);
     color: var(--gray-500);
-}
+} */
 
 img {
     max-width: 100%;
@@ -455,6 +462,7 @@ img {
     border-radius: var(--radius);
 }
 
+/* 
 button,
 .button {
     display: inline-block;
@@ -473,13 +481,14 @@ button:hover,
 .button:hover {
     background: var(--gray-100);
     color: var(--black);
+    transition: all 0.5s ease;
 }
 
 button:disabled {
     background: var(--gray-800);
     color: var(--gray-700);
     cursor: not-allowed;
-}
+} */
 
 /* ---------- Small screens ---------- */
 

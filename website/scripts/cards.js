@@ -22,7 +22,7 @@ function createCard(p) {
 }
 
 async function loadProjectsCards() {
-    const container = document.getElementById("code");
+    const container = document.getElementById("cards");
     if (!container) return;
 
     const featuredOnly = container.hasAttribute("data-featured");
