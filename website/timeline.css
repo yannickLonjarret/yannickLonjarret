@@ -5,13 +5,17 @@
 
 .timeline {
     --dot: 0.95rem;
-    /* node diameter */
+    /* node box size (also masks the rail behind the glyph) */
     --dot-y: 0.8rem;
     /* vertical centre of the node, from the item top */
     --date-col: 8rem;
     /* width of the date column on wide screens */
     --gap: 3rem;
     /* space between date column and content */
+    --star-size: 2rem;
+    /* glyph font size */
+    --past: "\2726";
+    --future: "\2727";
 
     position: relative;
     margin: 2.5rem 0 0;
@@ -55,17 +59,20 @@
 /* ---------- The node ---------- */
 
 .timeline>li::after {
-    content: "";
+    content: var(--past);
     position: absolute;
     top: calc(var(--dot-y) - var(--dot) / 2);
     left: 0;
     width: var(--dot);
     height: var(--dot);
-    box-sizing: border-box;
-    background: var(--black);
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--star-size);
+    /* scale the glyph to the old dot size */
+    line-height: 1;
+    color: var(--accent);
+    transition: color 0.5s ease, text-shadow 0.5s ease;
 }
 
 /* ---------- Date ---------- */
@@ -112,41 +119,58 @@
 
 .timeline>li:hover::after,
 .timeline>li:focus-within::after {
-    background: var(--accent);
-    transition: all 0.5s ease;
+    content: var(--past);
+    color: var(--accent);
 }
 
 /* ---------- States ---------- */
 
 /* Done: filled node */
 .timeline>li.is-done::after {
-    background: var(--accent);
+    content: var(--past);
+    color: var(--accent);
 }
 
-/* Current: filled node with a soft halo, accent date */
+/* Current: filled star, accent, with a soft glow; accent date */
 .timeline>li.is-current::after {
-    background: var(--accent);
-    box-shadow: 0 0 0 5px var(--accent-soft);
+    content: var(--past);
+    color: var(--accent);
+    text-shadow: 0 0 6px var(--accent), 0 0 14px var(--accent-soft);
 }
 
 .timeline>li.is-current time {
     color: var(--accent);
 }
 
-/* Upcoming: hollow grey node and dashed rail */
+/* Upcoming: hollow star, accent; grey dashed rail */
 .timeline>li.is-upcoming::after {
-    border-color: var(--gray-700);
+    content: var(--future);
+    color: var(--accent);
 }
 
-.timeline>li.is-upcoming::before {
+.timeline>li.is-upcoming::before,
+.timeline>li.not-commited::before {
     border-left-style: dashed;
     border-left-color: var(--gray-700);
 }
 
+/* Not committed: hollow star, grey */
+.timeline>li.not-commited::after {
+    content: var(--future);
+    color: var(--gray-700);
+}
+
+/* Hover on hollow states: stay hollow, turn accent (as the old hollow node did) */
 .timeline>li.is-upcoming:hover::after,
 .timeline>li.is-upcoming:focus-within::after {
-    background: var(--black);
-    border-color: var(--accent);
+
+    color: var(--accent);
+}
+
+.timeline>li.not-commited:hover::after,
+.timeline>li.not-commited:focus-within::after {
+    content: var(--future);
+    color: var(--accent);
 }
 
 /* ---------- Wide screens: dates in their own column ---------- */
