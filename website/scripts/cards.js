@@ -21,7 +21,7 @@ function createCard(p) {
     return article;
 }
 
-async function loadProjects() {
+async function loadProjectsCards() {
     const container = document.getElementById("code");
     if (!container) return;
 
@@ -52,4 +52,4 @@ function showMessage(container, text) {
     container.append(p);
 }
 
-loadProjects();
+loadProjectsCards();
