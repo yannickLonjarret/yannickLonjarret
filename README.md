@@ -4,7 +4,11 @@
 ## 🌟 About me:
 I build things, break them down, and rebuild them better.
 
-Interested in software architecture, performance, and simulation. Currently rebuilding my C++ skills, one project at a time.
+I am a software engineer with a background in distributed computing and operations research. I hold a Master of Engineering degree in Computer Science from UTC – Sorbonne University and an Associate degree in Computer Science from the IUT of Amiens, University of Picardie Jules Verne.
+
+Currently, I work as an R&D engineer at Dassault Systèmes, where I contribute to 3D construction design software. My technical interests span software architecture, development, optimization and simulation, with a particular focus on scientific computation. I am currently strengthening my foundations in mathematics and C++
+
+Outside of work, I enjoy playing piano, drawing and photography, as well as bringing my professional skills into personal projects. I love learning new things, and I hope to keep building, exploring and having fun along the way.
 
 ## 📂 I mostly use: 
 
